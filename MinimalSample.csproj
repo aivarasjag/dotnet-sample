@@ -1,9 +1,16 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a413a296-7050-4758-8e4a-e8924279298e</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="PracticeChecks\**\*.cs" />
+    <Content Remove="PracticeChecks\**\*" />
+    <None Remove="PracticeChecks\**\*" />
+  </ItemGroup>
 
 </Project>
