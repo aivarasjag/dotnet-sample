@@ -1,4 +1,4 @@
-namespace MinimalSample.Domain;
+namespace MinimalSample.Application.Games;
 
 public sealed record GameSearchRequest(
     string? Query,

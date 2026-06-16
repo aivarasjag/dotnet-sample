@@ -1,4 +1,4 @@
-namespace MinimalSample.Domain;
+namespace MinimalSample.Application.Orders;
 
 public sealed record OrderQuoteRequest(
     string CustomerId,

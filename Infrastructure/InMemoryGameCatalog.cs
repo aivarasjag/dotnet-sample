@@ -1,8 +1,9 @@
+using MinimalSample.Application.Abstractions;
 using MinimalSample.Domain;
 
-namespace MinimalSample.Data;
+namespace MinimalSample.Infrastructure;
 
-public sealed class GameCatalog
+public sealed class InMemoryGameCatalog : IGameCatalog
 {
     private static readonly IReadOnlyList<Game> SeedGames =
     [

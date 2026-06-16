@@ -1,9 +1,8 @@
-using MinimalSample.Data;
-using MinimalSample.Domain;
+using MinimalSample.Application.Abstractions;
 
-namespace MinimalSample.Services;
+namespace MinimalSample.Application.Games;
 
-public sealed class GameSearchService(GameCatalog catalog)
+public sealed class GameSearchService(IGameCatalog catalog)
 {
     public GameSearchResult Search(GameSearchRequest request)
     {
@@ -31,6 +30,16 @@ public sealed class GameSearchService(GameCatalog catalog)
             query = query.Where(game => game.IsAvailable);
         }
 
+        var requestedTags = ParseTags(request.Tags);
+        if (requestedTags.Count > 0)
+        {
+            query = query.Where(game => requestedTags.All(requestedTag =>
+                game.Tags.Any(gameTag => string.Equals(
+                    gameTag,
+                    requestedTag,
+                    StringComparison.OrdinalIgnoreCase))));
+        }
+
         query = request.Sort.ToLowerInvariant() switch
         {
             "price" => query.OrderBy(game => game.Price),
@@ -53,4 +62,11 @@ public sealed class GameSearchService(GameCatalog catalog)
 
     private static bool Contains(string value, string expected) =>
         value.Contains(expected, StringComparison.OrdinalIgnoreCase);
+
+    private static IReadOnlyList<string> ParseTags(string? tags) =>
+        string.IsNullOrWhiteSpace(tags)
+            ? []
+            : tags.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
 }

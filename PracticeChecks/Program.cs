@@ -1,6 +1,6 @@
-using MinimalSample.Data;
-using MinimalSample.Domain;
-using MinimalSample.Services;
+using MinimalSample.Application.Games;
+using MinimalSample.Application.Orders;
+using MinimalSample.Infrastructure;
 
 var checks = new List<(string Name, Action Run)>
 {
@@ -39,7 +39,7 @@ else
 
 static void GoldQuoteExcludesPreOrders()
 {
-    var catalog = new GameCatalog();
+    var catalog = new InMemoryGameCatalog();
     var service = new OrderQuoteService(catalog);
 
     var releasedGame = Guid.Parse("a6ef57f2-a1f5-4f4b-8d1d-fbd7f5b35731");
@@ -60,7 +60,7 @@ static void GoldQuoteExcludesPreOrders()
 
 static void CatalogSearchSupportsTags()
 {
-    var service = new GameSearchService(new GameCatalog());
+    var service = new GameSearchService(new InMemoryGameCatalog());
 
     var result = service.Search(new GameSearchRequest(
         Query: null,

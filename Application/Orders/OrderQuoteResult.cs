@@ -1,4 +1,4 @@
-namespace MinimalSample.Domain;
+namespace MinimalSample.Application.Orders;
 
 public sealed record OrderQuoteResult(
     decimal Subtotal,

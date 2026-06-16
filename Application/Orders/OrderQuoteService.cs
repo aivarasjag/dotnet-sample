@@ -1,9 +1,8 @@
-using MinimalSample.Data;
-using MinimalSample.Domain;
+using MinimalSample.Application.Abstractions;
 
-namespace MinimalSample.Services;
+namespace MinimalSample.Application.Orders;
 
-public sealed class OrderQuoteService(GameCatalog catalog)
+public sealed class OrderQuoteService(IGameCatalog catalog)
 {
     public OrderQuoteResult Calculate(OrderQuoteRequest request)
     {
@@ -14,9 +13,11 @@ public sealed class OrderQuoteService(GameCatalog catalog)
 
         var lines = request.Lines.Select(CreateLine).ToList();
         var subtotal = lines.Sum(line => line.LineTotal);
+        var discountableAmount = lines
+            .Where(line => line.DiscountEligible)
+            .Sum(line => line.LineTotal);
 
-        // Apply the customer tier discount after the quote lines are priced.
-        var discount = Math.Round(subtotal * GetDiscountRate(request.LoyaltyTier), 2, MidpointRounding.AwayFromZero);
+        var discount = Math.Round(discountableAmount * GetDiscountRate(request.LoyaltyTier), 2, MidpointRounding.AwayFromZero);
         var total = subtotal - discount;
 
         return new OrderQuoteResult(subtotal, discount, total, lines);

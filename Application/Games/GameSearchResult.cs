@@ -1,4 +1,6 @@
-namespace MinimalSample.Domain;
+using MinimalSample.Domain;
+
+namespace MinimalSample.Application.Games;
 
 public sealed record GameSearchResult(
     IReadOnlyList<Game> Items,
