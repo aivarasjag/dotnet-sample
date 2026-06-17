@@ -1,0 +1,14 @@
+﻿{
+  "customerId": "customer-42",
+  "loyaltyTier": "Gold",
+  "lines": [
+    {
+      "gameId": "a6ef57f2-a1f5-4f4b-8d1d-fbd7f5b35731",
+      "quantity": 1
+    },
+    {
+      "gameId": "301f1a0a-16c5-4a55-92b5-a2338c7108df",
+      "quantity": 1
+    }
+  ]
+}
